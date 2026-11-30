@@ -174,7 +174,7 @@ def test_hook_bloqueia_nota_baixa(repo):
     assert open(hook, encoding="utf-8").read().startswith("#!/bin/sh")
     subprocess.run(["git", "add", "-A"], cwd=repo, check=True)
     r = subprocess.run(["git", "-c", "user.email=t@t", "-c", "user.name=t", "commit", "-qm", "pior"],
-                       cwd=repo, capture_output=True, text=True)
+                       cwd=repo, capture_output=True, encoding="utf-8", errors="replace")   # Windows: emojis em UTF-8
     assert r.returncode != 0 and "Assistente Aranha" in r.stdout + r.stderr
 
 

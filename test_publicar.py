@@ -94,7 +94,7 @@ def test_log_registra_erro(tmp_path, monkeypatch):
 
 def test_modo_terminal_mostra_versao():
     saida = subprocess.run([sys.executable, os.path.join(AQUI, "aranha_terminal.py"), "--versao"],
-                           capture_output=True, text=True, cwd=AQUI, timeout=60)
+                           capture_output=True, encoding="utf-8", errors="replace", cwd=AQUI, timeout=60)
     assert saida.returncode == 0 and info.VERSAO in saida.stdout
 
 

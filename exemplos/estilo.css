@@ -1,0 +1,9 @@
+@import url("fontes.css");
+:root { --cor-principal: #2ecc71; }
+#topo .menu > ul li a span { color: var(--cor-principal) !important; }
+.card { }
+.botao { background: var(--cor-principal); z-index: 99999; }
+.botao { padding: 4px; }
+.lista * { margin: 0; }
+@media (max-width: 600px) { .card { display: none; } }
+@keyframes pulsar { from { opacity: 0; } to { opacity: 1; } }

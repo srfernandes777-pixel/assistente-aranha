@@ -1,0 +1,35 @@
+name: 🐞 Relatar um erro
+description: Algo não funcionou como deveria
+labels: ["erro"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Obrigado por ajudar a melhorar a aranha! No app, abra **ℹ️ Sobre → 📋 Copiar info** e cole abaixo.
+  - type: textarea
+    id: info
+    attributes:
+      label: Informações do app
+      description: Cole aqui o que o botão "Copiar info" copiou (versão, sistema, linguagens).
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: oque
+    attributes:
+      label: O que aconteceu?
+      description: O que você fez, o que esperava e o que aconteceu de verdade.
+    validations:
+      required: true
+  - type: textarea
+    id: detalhes
+    attributes:
+      label: Detalhes do erro (se apareceu a janela "A aranha tropeçou num fio")
+      description: Use o botão "Copiar detalhes" da janela de erro e cole aqui.
+      render: text
+  - type: textarea
+    id: exemplo
+    attributes:
+      label: Um trecho de código que faz o erro acontecer (opcional)
+      description: Só se puder compartilhar. Tire senhas e dados sensíveis antes.
+      render: text

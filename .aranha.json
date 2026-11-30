@@ -1,0 +1,24 @@
+{
+  "_ajuda": "Configuração da aranha pra este projeto. Apague as linhas que não quiser usar. Os nomes das regras aparecem no canto de cada aviso (ex.: no_doc, todo, print_debug).",
+  "rigor": 5,
+  "ignorar_regras": [
+    "todo"
+  ],
+  "ignorar_pastas": [
+    "migrations",
+    "tests/fixtures"
+  ],
+  "ignorar_arquivos": [
+    "*.min.js",
+    "*_pb2.py"
+  ],
+  "limites": {
+    "complexidade": 10,
+    "linhas_funcao": 55,
+    "parametros": 6,
+    "metodos_classe": 15
+  },
+  "gravidade": {
+    "print_debug": "média"
+  }
+}

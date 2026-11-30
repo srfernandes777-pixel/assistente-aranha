@@ -1,0 +1,14 @@
+name: 💡 Sugerir uma ideia
+description: Uma regra nova, uma linguagem, uma melhoria na tela...
+labels: ["ideia"]
+body:
+  - type: textarea
+    id: ideia
+    attributes:
+      label: Qual é a ideia?
+    validations:
+      required: true
+  - type: textarea
+    id: porque
+    attributes:
+      label: Por que ela ajudaria?

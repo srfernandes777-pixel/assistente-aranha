@@ -1,0 +1,88 @@
+# Gera o instalador e publica o lançamento no GitHub sozinho.
+#
+# Como usar: mude VERSAO no aranha_info.py, escreva a seção no CHANGELOG.md, faça o commit e crie a
+# etiqueta (tag) com a mesma versão, por exemplo:
+#     git tag v1.0.0
+#     git push origin v1.0.0
+# Em uns 10 minutos o lançamento aparece em "Releases", com o instalador, o .zip portátil e os SHA-256.
+name: Lançamento
+
+on:
+  push:
+    tags: ["v*.*.*"]
+  workflow_dispatch:        # botão "Run workflow": gera tudo para baixar e testar, sem publicar
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Instalar dependências
+        run: python -m pip install -r requirements.txt
+
+      - name: Rodar os testes
+        run: python -m pytest -q
+
+      - name: Conferir se a etiqueta bate com a versão do app
+        if: startsWith(github.ref, 'refs/tags/')
+        shell: pwsh
+        run: |
+          $versao = python -c "import aranha_info as i; print(i.VERSAO)"
+          if ("v$versao" -ne "${{ github.ref_name }}") {
+            Write-Error "A etiqueta ${{ github.ref_name }} não bate com VERSAO=$versao no aranha_info.py"
+            exit 1
+          }
+
+      - name: Preparar licença, créditos e versão
+        run: python preparar_lancamento.py
+
+      - name: Gerar o programa (PyInstaller)
+        run: python -m PyInstaller AssistenteAranha.spec --noconfirm --clean
+
+      - name: Testar o programa gerado
+        run: dist\AssistenteAranha\aranha.exe --versao
+
+      - name: Instalar o Inno Setup
+        run: choco install innosetup --no-progress -y
+
+      - name: Gerar o instalador
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force instalador | Out-Null
+          & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" /Q instalador.iss
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Gerar a versão portátil (.zip)
+        shell: pwsh
+        run: Compress-Archive -Force -Path "dist\AssistenteAranha\*" -DestinationPath "instalador\AssistenteAranha-Portatil.zip"
+
+      - name: Montar as notas do lançamento
+        run: python notas_lancamento.py instalador notas.md
+
+      - name: Guardar os arquivos (para baixar pela aba Actions)
+        uses: actions/upload-artifact@v4
+        with:
+          name: assistente-aranha-${{ github.ref_name }}
+          path: |
+            instalador/AssistenteAranha-Setup.exe
+            instalador/AssistenteAranha-Portatil.zip
+            notas.md
+
+      - name: Publicar o lançamento
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          name: Assistente Aranha ${{ github.ref_name }}
+          body_path: notas.md
+          files: |
+            instalador/AssistenteAranha-Setup.exe
+            instalador/AssistenteAranha-Portatil.zip

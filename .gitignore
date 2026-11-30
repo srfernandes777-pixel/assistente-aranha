@@ -1,0 +1,25 @@
+# Ambiente virtual e caches
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Saída do PyInstaller (dá pra gerar de novo com o gerar_exe.bat)
+build/
+dist/
+*.exe
+
+# Configuração do PyCharm
+.idea/
+
+# Relatórios exportados
+relatorio_aranha*.*
+*.spec.bak
+
+# Saída do gerar_exe.bat
+instalador/
+instalador_versao.iss
+
+# Notas geradas pelo lançamento
+notas.md

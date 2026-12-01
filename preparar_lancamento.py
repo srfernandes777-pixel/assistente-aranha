@@ -87,4 +87,5 @@ def main(estrito=True):
 
 
 if __name__ == "__main__":
+    info.saida_utf8()
     sys.exit(main(estrito="--rascunho" not in sys.argv))

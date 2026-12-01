@@ -48,6 +48,7 @@ def montar(pasta="instalador"):
 
 
 if __name__ == "__main__":
+    info.saida_utf8()
     pasta = sys.argv[1] if len(sys.argv) > 1 else "instalador"
     destino = sys.argv[2] if len(sys.argv) > 2 else "notas.md"
     with open(destino, "w", encoding="utf-8") as fh:

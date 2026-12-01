@@ -33,4 +33,5 @@ def gerar(destino, arquivo="AssistenteAranha.exe", descricao=None):
 
 
 if __name__ == "__main__":
+    info.saida_utf8()
     print(gerar("version_info.txt"))

@@ -71,6 +71,7 @@ def copiar_para_site(pagina, pasta_site):
 
 
 if __name__ == "__main__":
+    info.saida_utf8()
     args = sys.argv[1:]
     site = None
     if "--site" in args:

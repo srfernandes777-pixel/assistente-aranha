@@ -47,3 +47,13 @@ def url_repo(caminho=""):
 # Nomes fixos dos arquivos publicados: assim o link ".../releases/latest/download/<nome>" sempre baixa a última versão
 ARQ_SETUP = "AssistenteAranha-Setup.exe"
 ARQ_PORTATIL = "AssistenteAranha-Portatil.zip"
+
+
+def saida_utf8():
+    """No Windows, a saída redirecionada (GitHub Actions, gancho do Git, arquivo) usa a codificação antiga
+    (cp1252) e quebra em emojis e símbolos como ✅. Chame no começo de qualquer script que imprime."""
+    for fluxo in (sys.stdout, sys.stderr):
+        try:
+            fluxo.reconfigure(encoding="utf-8", errors="replace")
+        except (AttributeError, ValueError):
+            pass

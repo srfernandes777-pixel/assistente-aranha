@@ -15,6 +15,10 @@ on:
 permissions:
   contents: write
 
+env:
+  PYTHONUTF8: "1"            # Windows: tudo em UTF-8 (acentos e emojis)
+  PYTHONIOENCODING: utf-8
+
 jobs:
   windows:
     runs-on: windows-latest

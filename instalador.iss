@@ -1,4 +1,4 @@
-; Instalador do Assistente Aranha (Inno Setup 6: https://jrsoftware.org/isinfo.php)
+﻿; Instalador do Assistente Aranha (Inno Setup 6: https://jrsoftware.org/isinfo.php)
 ; Não rode à mão: o gerar_exe.bat prepara tudo e chama o compilador.
 ; Resultado: instalador\AssistenteAranha-Setup.exe (nome fixo: o link "última versão" do GitHub depende disso)
 

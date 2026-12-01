@@ -7,6 +7,10 @@ on:
   pull_request:
   workflow_dispatch:
 
+env:
+  PYTHONUTF8: "1"            # Windows: tudo em UTF-8 (acentos e emojis)
+  PYTHONIOENCODING: utf-8
+
 jobs:
   testes:
     runs-on: windows-latest

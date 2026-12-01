@@ -5,6 +5,8 @@ As licenças são lidas das bibliotecas instaladas, então o arquivo sempre bate
 """
 import os
 import sys
+
+import aranha_info as info
 from importlib import metadata
 
 PACOTES = [
@@ -78,5 +80,6 @@ def gerar(destino="TERCEIROS.txt"):
 
 
 if __name__ == "__main__":
+    info.saida_utf8()
     faltou = gerar(sys.argv[1] if len(sys.argv) > 1 else "TERCEIROS.txt")
     print("TERCEIROS.txt gerado." + (f"  (não instalados, ficaram de fora: {', '.join(faltou)})" if faltou else ""))
